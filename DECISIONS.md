@@ -1,7 +1,7 @@
 # Decisions
 
-Start time: TODO  
-End time: TODO
+Start time: 29 Dec 2026, 09:00 IST 
+End time: 29 Dec 2026, 21:36 IST
 
 ## What the data shows
 

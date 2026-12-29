@@ -1,6 +1,6 @@
 import unittest
 
-from evaluate import LARGE, score
+from evaluate import LARGE, POLICIES, score
 from router import load, route
 
 
@@ -28,6 +28,12 @@ class RouterTest(unittest.TestCase):
 
     def test_missing_confidence_is_accepted(self):
         self.assertEqual(route(req(conf="")).model, "small")
+
+    def test_every_policy_accepts_missing_confidence(self):
+        row = {**req(conf=""), "small_ok": "1", "large_ok": "1"}
+        for name, policy in POLICIES.items():
+            with self.subTest(name):
+                self.assertEqual(score([row], policy)[0], 1)
 
     def test_fallback_is_charged_for_both_models(self):
         row = {**req(tokens="2000", conf="0.5"), "small_ok": "0", "large_ok": "1"}

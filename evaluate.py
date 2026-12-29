@@ -17,7 +17,10 @@ CASCADED = Decision("large", True, "")  # paid for small, then large
 
 def confidence_only(r):
     """Try small on everything, fall back on low confidence."""
-    return SMALL if float(r["small_conf"]) >= MIN_SMALL_CONF else CASCADED
+    conf = r.get("small_conf")
+    if conf in (None, ""):
+        return SMALL  # same as the router: no confidence means no fallback
+    return SMALL if float(conf) >= MIN_SMALL_CONF else CASCADED
 
 
 def no_length_limit(r):
